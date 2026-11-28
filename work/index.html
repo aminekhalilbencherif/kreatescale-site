@@ -16,12 +16,12 @@
 <link rel="apple-touch-icon" href="/assets/logo-mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#9B111E; --red-glow:rgba(155,17,30,.6); --ink:#0A0A0A; --text:#3A3A3A; --muted:#5A5A5A;
   --line:#E6E4E0; --soft:#F5F4F2;
-  --display:'Space Grotesk',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --display:'Space Grotesk',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -32,7 +32,8 @@ a{color:inherit}
 .wrap-wide{max-width:1284px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--display);margin:0}
 h2{font-weight:700;font-size:clamp(34px,4.6vw,60px);line-height:1.03;letter-spacing:-.035em}
-em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+em.s{font-style:normal;color:var(--red)}
+.band em.s,.panel em.s{color:#fff}
 .red{color:var(--red)}
 section{scroll-margin-top:80px}
 
@@ -40,7 +41,8 @@ section{scroll-margin-top:80px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 32px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;background:var(--red);color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 18px 36px -14px rgba(155,17,30,.75);transition:transform .2s ease,filter .2s ease}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .btn svg{width:20px;height:20px}
-.btn-sm{min-height:44px;padding:0 22px;font-size:15px;box-shadow:0 10px 24px -10px rgba(155,17,30,.7)}
+.btn-sm{min-height:44px;padding:0 22px;font-size:15px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(155,17,30,.7)}
+@media (max-width:480px){header .btn-sm{padding:0 15px;font-size:13.5px}header .brand{font-size:19px;gap:8px}header .brand .mark{width:30px;height:30px}}
 .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
 .btn-ghost:hover{filter:none;background:var(--soft)}
 
@@ -63,7 +65,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#D9D6D1 1.2px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(#000,#000 35%,transparent 90%);mask-image:linear-gradient(#000,#000 35%,transparent 90%);pointer-events:none}
 .hero .wrap{position:relative;padding-top:26px;padding-bottom:0}
 .hero h1{margin:16px auto 0;max-width:1100px;font-weight:700;font-size:clamp(40px,min(6vw,10vh),84px);line-height:1;letter-spacing:-.045em}
-.hero h1 em{display:block;margin-top:.22em;font-size:.6em;line-height:1.1}
+.hero h1 em{display:block;margin-top:.3em;font-size:.5em;line-height:1.1;letter-spacing:-.035em}
 .tag{display:inline-block;background:var(--red);color:#fff;padding:0 .2em .04em;border-radius:.14em;transform:rotate(-2deg)}
 .sub{margin:18px auto 0;max-width:640px;font-size:19px;color:var(--text)}
 .hero .sub{margin-top:12px;font-size:16px;color:var(--muted)}
@@ -76,13 +78,13 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
 @media (max-width:640px){.stat{padding:16px 6px}.stat span{font-size:12px}}
 
 /* Pitch */
-.pitch{padding-top:104px;text-align:center}
+.pitch{padding-top:112px;text-align:center}
 .pitch h2{margin:0 auto;max-width:1000px;font-size:clamp(36px,5.4vw,72px);line-height:1.04;letter-spacing:-.04em}
 .pitch .sub{margin-top:24px}
 
 /* Logos */
-.logos{margin-top:72px;border-top:1px solid var(--line)}
-.logos .label{margin:0;padding:40px 24px 4px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.logos{margin-top:18px;border-bottom:1px solid var(--line)}
+.logos .label{margin:0;padding:26px 24px 4px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .marquee{overflow:hidden;padding:12px 0 24px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .track{display:flex;align-items:center;gap:60px;width:max-content;padding-left:60px;height:84px;animation:scroll2 80s linear infinite}
 .track img{width:auto;flex-shrink:0}
@@ -107,7 +109,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
 .reel-tile video{width:100%;height:100%;object-fit:cover}
 @media (max-width:640px){.reel{gap:8px;margin-top:26px}.reel-row{gap:8px;padding-left:8px}.reel-tile{border-radius:9px}}
 
-.work{padding-top:88px}
+.work{padding-top:80px}
+.work .ticker{margin:30px 0 8px}
 .work .intro{text-align:center}
 .work .intro p{margin:14px 0 0;font-size:17px;color:var(--text)}
 .wall{margin-top:26px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:row dense;gap:12px}
@@ -216,12 +219,12 @@ footer{margin-top:112px;background:var(--ink);color:#fff;overflow:hidden}
   <div class="wrap nav">
     <a class="brand" href="/"><img class="mark" src="/assets/logo-mark-256.png" alt="" width="34" height="34">KreateScale</a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#top">The work</a>
-      <a href="#process">How we produce</a>
+      <a href="#work">Our work</a>
+      <a href="#process">Our process</a>
       <a href="#why">Why us</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="#book">Book a call</a>
+    <a class="btn btn-sm" href="#book">Get your first batch</a>
   </div>
 </header>
 
@@ -232,8 +235,7 @@ footer{margin-top:112px;background:var(--ink);color:#fff;overflow:hidden}
     <p class="pill"><span class="dot"></span>AI ad production, done for you at scale</p>
     <h1>Your AI ad machine. <em class="s red">Scale volume without losing quality or speed.</em></h1>
     <div class="hero-cta">
-      <a class="btn" href="#book">Book a call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="#process">How we produce</a>
+      <a class="btn" href="#book">Get your first batch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
   <div class="reel" aria-hidden="true">
@@ -242,22 +244,28 @@ footer{margin-top:112px;background:var(--ink);color:#fff;overflow:hidden}
   </div>
 </section>
 
+<section class="logos" aria-label="Clients">
+  <p class="label">Made ads for 8- and 9-figure brands across 20+ niches</p>
+  <div class="marquee"><div class="track" id="logos"></div></div>
+</section>
+
 <section class="work" id="work" aria-label="Our ads">
   <div class="wrap-wide">
     <div class="intro">
-      <h2>Watch <em class="s red">the work.</em></h2>
+      <h2>Check <em class="s red">the work.</em></h2>
       <p>Tap any ad to watch it with sound.</p>
     </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="row" id="ticker"></div></div>
+  <div class="wrap-wide">
     <div class="wall" id="wall"></div>
     <div class="more" id="more" hidden><button type="button" class="btn btn-ghost" id="more-btn">Show more ads</button></div>
     <div class="after-wall">
       <p>Want this quality, at this volume, for your brand?</p>
-      <a class="btn" href="#book">Book a call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#book">Get your first batch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
-
-<div class="ticker" aria-hidden="true"><div class="row" id="ticker"></div></div>
 
 <section class="pitch" id="production">
   <div class="wrap">
@@ -269,11 +277,6 @@ footer{margin-top:112px;background:var(--ink);color:#fff;overflow:hidden}
       <div class="stat"><b class="red">100+</b><span>ads a month capacity</span></div>
     </div>
   </div>
-</section>
-
-<section class="logos" aria-label="Clients">
-  <p class="label">Made ads for 8- and 9-figure brands across 20+ niches</p>
-  <div class="marquee"><div class="track" id="logos"></div></div>
 </section>
 
 <section class="process" id="process">
@@ -323,14 +326,13 @@ footer{margin-top:112px;background:var(--ink);color:#fff;overflow:hidden}
     <div class="faq-side">
       <h2>Before you <em class="s red">send a brief.</em></h2>
       <p>Don't see your question? Ask it on the call.</p>
-      <a class="btn" href="#book">Book a call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#book">Get your first batch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="faq-list">
-      <details open><summary>What do I need to send?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>A script or a brief, your product assets, and any reference ads you like. If the brief is rough, we tighten it with you before production starts.</p></details>
-      <details><summary>Which formats can you produce?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>AI UGC, Pixar-style animation, 3D films, singing ads, podcast ads, street interviews, cinematic drama, claymation, animated explainers and split-screens. If you've seen it in a feed, we can probably make it.</p></details>
-      <details><summary>How do revisions work?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>They're unlimited. You send notes, we fix, and we repeat until the ad is ready to launch.</p></details>
-      <details><summary>How is it priced?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Per concept, based on the format and your monthly volume. You get a clear quote on the call. No hidden fees.</p></details>
-      <details><summary>Can you write the scripts too?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. Our full service covers research, angles, scripts and production. <a href="/">See how it works</a>.</p></details>
+      <details open><summary>What do I need to send?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>A script or a brief, your product assets, and any reference ads you like.</p></details>
+      <details><summary>Which formats can you produce?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>We can create any format or visuals you can think of (literally).</p></details>
+      <details><summary>How is it priced?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Based on the format and your monthly volume. You get a clear quote on the call. No hidden fees and credits are covered by us.</p></details>
+      <details><summary>Can you handle creative strategy too?<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. Our full service covers research, angles, scripts and production. <a href="/">See how it works</a>.</p></details>
     </div>
   </div>
 </section>
@@ -344,7 +346,7 @@ footer{margin-top:112px;background:var(--ink);color:#fff;overflow:hidden}
       <p class="tagline">AI ad creatives at scale for brands that need more winners, faster.</p>
     </div>
     <div class="foot-cols">
-      <div class="foot-col"><p class="h">This page</p><a href="#top">The work</a><a href="#process">How we produce</a><a href="#faq">FAQ</a><a href="#book">Book a call</a></div>
+      <div class="foot-col"><p class="h">This page</p><a href="#work">Our work</a><a href="#process">Our process</a><a href="#faq">FAQ</a><a href="#book">Get your first batch</a></div>
       <div class="foot-col"><p class="h">KreateScale</p><a href="/">Full service</a><a href="https://www.instagram.com/kreatescale" rel="noopener" target="_blank">Instagram</a><a href="https://x.com/amine_ads" rel="noopener" target="_blank">X</a></div>
     </div>
   </div>
